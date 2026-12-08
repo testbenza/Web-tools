@@ -4,3 +4,5 @@ CREATE TABLE loans(id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, equi
 CREATE TABLE notices(loan_id INT NOT NULL, kind VARCHAR(30) NOT NULL, sent_at DATETIME DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(loan_id,kind), FOREIGN KEY(loan_id) REFERENCES loans(id));
 
 CREATE TABLE student_recovery (user_id INT PRIMARY KEY, token_hash CHAR(64) NOT NULL, expires_at DATETIME NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE);
+
+CREATE TABLE guest_requests (id INT AUTO_INCREMENT PRIMARY KEY, student_code VARCHAR(60) NOT NULL, equipment_code VARCHAR(60) NOT NULL, kind ENUM('borrow','return','register') NOT NULL, student_name VARCHAR(150) NOT NULL DEFAULT '', due DATE NULL, status ENUM('pending','reviewed','rejected') NOT NULL DEFAULT 'pending', created_at DATETIME DEFAULT CURRENT_TIMESTAMP, INDEX(status,created_at), INDEX(student_code,equipment_code,kind,status));
